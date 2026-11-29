@@ -18,37 +18,44 @@ var CART=window.CART={
  items:function(){var c=leer(),i=0;return Object.keys(c.items).map(function(id){var p=window.buscarProducto(id);return p?CART.item(p,c.items[id],i++,!!c.cupon):null}).filter(Boolean)},
  valor:function(items){return items.reduce(function(s,i){return s+i.price*i.quantity},0)}
 };
-var LOGO='<svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><path d="M7 35 20 5l13 30" fill="none" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><polyline points="11,27 17,22 22,25 30,12" fill="none" stroke="#22D3EE" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><g fill="#10B981"><circle cx="11" cy="27" r="2.5"/><circle cx="17" cy="22" r="2.5"/><circle cx="22" cy="25" r="2.5"/><circle cx="30" cy="12" r="2.5"/></g></svg>';
-var obs=null;
-function revelar(){
- var els=document.querySelectorAll(".reveal");
- if(!els.length)return;
- var red=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
- if(red||!("IntersectionObserver" in window)){
-  for(var i=0;i<els.length;i++)els[i].classList.add("visible");
-  return}
- if(!obs){
-  obs=new IntersectionObserver(function(ents){
-   ents.forEach(function(en){
-    if(en.isIntersecting){en.target.classList.add("visible");obs.unobserve(en.target)}
-   })
-  },{threshold:0.08,rootMargin:"0px 0px -16px 0px"});
- }
- for(var j=0;j<els.length;j++){
-  if(!els[j].classList.contains("visible"))obs.observe(els[j]);
- }
-}
+
+/* ---- Logo SVG rediseñado ---- */
+var LOGO='<svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true"><path d="M7 35 20 5l13 30" fill="none" stroke="#C8A45D" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><polyline points="11,27 17,22 22,25 30,12" fill="none" stroke="#38BDF8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><g fill="#38BDF8"><circle cx="11" cy="27" r="2.5"/><circle cx="17" cy="22" r="2.5"/><circle cx="22" cy="25" r="2.5"/><circle cx="30" cy="12" r="2.5"/></g></svg>';
+
+/* ---- Utilidades UI ---- */
 var UI=window.UI={
  fmt:function(n){return new Intl.NumberFormat("es-CO",{style:"currency",currency:"COP",maximumFractionDigits:0}).format(n)},
  esc:function(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})},
- badge:function(){var b=document.getElementById("badge");if(!b)return;var u=CART.unidades();b.textContent=u;if(u>0){b.classList.remove("bump");void b.offsetWidth;b.classList.add("bump")}},
- revelar:revelar,
+ badge:function(){
+  var b=document.getElementById("badge");
+  if(!b)return;
+  var n=CART.unidades();
+  b.textContent=n||"";
+  b.style.display=n>0?"inline-flex":"none";
+ },
  montar:function(){
   var h=document.getElementById("cab"),f=document.getElementById("pie");
-  if(h)h.innerHTML='<a class="marca" href="index.html">'+LOGO+'<span>ANACO</span></a><nav><a href="index.html#servicios">Servicios</a><a href="index.html#como-funciona">Cómo funciona</a><a href="index.html#por-que">¿Por qué ANACO?</a><a class="nav-cart" href="carrito.html">Carrito<span class="badge" id="badge">0</span></a></nav>';
-  if(f)f.innerHTML='<p><b>ANACO S.A.S. · Analítica de Comercio Colombiano</b></p><p>Sitio académico de simulación. Los servicios, precios y la plataforma son propuestas académicas.</p><p>No procesa pagos ni guarda datos personales. Usa Google Analytics 4 para medir la navegación.</p>';
-  UI.badge();
-  revelar()}
+  if(h){
+   var n=CART.unidades();
+   var carritoLink='<a class="badge-nav" href="carrito.html" aria-label="Ver carrito">'+
+    '<svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>'+
+    '<span id="badge" style="display:'+(n>0?'inline-flex':'none')+'">'+n+'</span>'+
+    '</a>';
+   h.innerHTML=
+    '<a class="marca" href="index.html">'+LOGO+'<span>ANACO</span></a>'+
+    '<nav>'+
+     '<a href="index.html#servicios">Servicios</a>'+
+     '<a href="index.html#como-funciona">C\u00f3mo funciona</a>'+
+     '<a href="index.html#por-que">\u00bfPor qu\u00e9 ANACO?</a>'+
+     carritoLink+
+    '</nav>'+
+    '<a class="btn-cta-nav" href="index.html#servicios">Empezar con ANACO</a>';
+  }
+  if(f)f.innerHTML=
+   '<p><b>ANACO S.A.S. \u00b7 Anal\u00edtica de Comercio Colombiano</b></p>'+
+   '<p>Sitio acad\u00e9mico de simulaci\u00f3n. Los servicios, precios y la plataforma son propuestas acad\u00e9micas sin v\u00ednculo comercial real.</p>'+
+   '<p>No procesa pagos ni almacena datos personales. Usa <span style="color:#C8A45D">Google Analytics 4</span> exclusivamente para medir la navegaci\u00f3n de esta simulaci\u00f3n.</p>';
+  UI.badge()}
 };
 UI.montar();
 })();
