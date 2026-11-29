@@ -1,16 +1,16 @@
-/* ============================================================
-   CONFIGURACIÓN DE ANACO  ·  Este es el ÚNICO archivo que debes editar.
+/* =====================================================================
+   CONFIGURACIÓN DE LA TIENDA ANACO  (este es el ÚNICO archivo que debes editar)
 
-   1) En GA4 entra a: Administrar > Flujos de datos > tu flujo web.
-   2) Copia el "ID de medición" (empieza por G-, por ejemplo G-AB12CD34EF).
-   3) Pégalo abajo, entre comillas, en lugar de G-XXXXXXXXXX.
-      Mientras quede G-XXXXXXXXXX NO se carga Google Analytics y los
-      eventos solo se ven en el monitor de la derecha.
+   1) GA_MEASUREMENT_ID: pega aquí tu ID de medición de Google Analytics 4.
+      Lo encuentras en GA4 > Administrar > Flujos de datos > tu flujo web.
+      Tiene el formato  G-XXXXXXXXXX  (por ejemplo "G-AB12CD34EF").
+      Mientras dejes "G-XXXXXXXXXX", NO se enviará nada a Google: los eventos
+      solo se mostrarán en el Monitor de eventos de la derecha.
 
-   DEBUG_MODE: true  = los eventos aparecen en GA4 > Administrar > DebugView.
-               false = envío normal (sin modo depuración).
-   ============================================================ */
+   2) DEBUG_MODE: true  -> los eventos aparecen en GA4 > Administrar > DebugView.
+                    false -> modo normal (no se envía debug_mode).
+   ===================================================================== */
 window.TIENDA_CONFIG = {
-  GA_MEASUREMENT_ID: "G-XXXXXXXXXX", // <-- pega aquí tu ID de medición
-  DEBUG_MODE: true                   // <-- true para depurar, false para producción
+  GA_MEASUREMENT_ID: "G-XXXXXXXXXX",
+  DEBUG_MODE: true
 };

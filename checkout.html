@@ -1,7 +1,49 @@
 <!DOCTYPE html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Checkout · ANACO</title><link rel="stylesheet" href="css/estilos.css"></head>
-<body><header class="cab" id="cab"></header>
-<main class="wrap" id="app"></main>
-<footer class="pie" id="pie"></footer>
-<script src="js/config.js"></script><script src="js/productos.js"></script><script src="js/carrito.js"></script><script src="js/analytics.js"></script><script src="js/checkout.js"></script>
-</body></html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checkout | ANACO</title>
+<meta name="description" content="ANACO S.A.S.: analítica predictiva para exportadores colombianos (sitio académico de simulación).">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M7 41 24 6 41 41' fill='none' stroke='%23CFA95E' stroke-width='5'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+<svg class="flujo" viewBox="0 0 1200 800" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="#38BDF8" stroke-width="1.1" opacity=".16"><path d="M-50 620 C200 520 330 700 560 560 S900 430 1250 500"/><path d="M-50 680 C220 600 380 760 620 620 S940 500 1250 580"/><path d="M-50 740 C240 680 420 800 680 690 S980 580 1250 660"/></g><g fill="none" stroke="#CFA95E" stroke-width="1.1" opacity=".14"><path d="M-50 140 C180 230 360 60 600 170 S980 260 1250 120"/><path d="M-50 190 C200 280 400 110 640 220 S1000 310 1250 170"/></g></svg>
+<header class="cabecera"><div class="contenedor">
+<a class="marca" href="index.html"><svg viewBox="0 0 48 48" width="42" height="42" aria-hidden="true"><path d="M7 41 L24 6 L41 41" fill="none" stroke="#CFA95E" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M12 32 L21 26 L27 30 L38 15" fill="none" stroke="#4CE0EB" stroke-width="2.6" stroke-linejoin="round"/><circle cx="12" cy="32" r="2.8" fill="#38BDF8"/><circle cx="21" cy="26" r="2.8" fill="#38BDF8"/><circle cx="27" cy="30" r="2.8" fill="#38BDF8"/><circle cx="38" cy="15" r="3.2" fill="#4CE0EB"/></svg><span><b>ANACO</b><small>Analítica de Comercio Colombiano</small></span></a>
+<nav class="nav" aria-label="Principal"><a href="index.html#catalogo">Servicios</a><a href="carrito.html">Carrito <span id="cnt-carrito">0</span></a></nav>
+</div></header>
+<main class="contenedor">
+<h1>Checkout</h1><p id="indicador" class="pasos">Paso 1 de 2: Facturación</p>
+<div class="checkout"><div>
+<section id="paso1"><form id="f-fact" class="panel caja"><h2>Facturación</h2>
+<label for="empresa">Nombre de empresa (ficticio)</label><input id="empresa" type="text" required maxlength="60" placeholder="Ej.: Exportadora Ejemplo S.A.S." autocomplete="off">
+<label for="pais">País de la empresa</label><select id="pais" required>
+<option>Colombia</option><option>Ecuador</option><option>Perú</option><option>México</option><option>Chile</option><option>Estados Unidos</option><option>España</option><option>Panamá</option></select>
+<fieldset><legend>Modalidad de facturación</legend>
+<label class="opcion"><input type="radio" name="modalidad" value="Mensual" checked> Mensual</label>
+<label class="opcion"><input type="radio" name="modalidad" value="Anual anticipado"> Anual anticipado</label></fieldset>
+<p class="pasos">Sin costo de envío: es un servicio digital. No pedimos correo, teléfono, documento ni datos de tarjeta.</p>
+<button class="btn" type="submit">Continuar al pago</button></form></section>
+<section id="paso2" hidden><form id="f-pago" class="panel caja"><h2>Pago simulado</h2>
+<fieldset><legend>Medio de pago</legend>
+<label class="opcion"><input type="radio" name="pago" value="Tarjeta de crédito" checked> Tarjeta de crédito</label>
+<label class="opcion"><input type="radio" name="pago" value="PSE"> PSE</label>
+<label class="opcion"><input type="radio" name="pago" value="Nequi"> Nequi</label>
+<label class="opcion"><input type="radio" name="pago" value="PayPal"> PayPal</label></fieldset>
+<p class="pasos">Simulación: no se realiza ningún cobro.</p>
+<button class="btn" type="submit">Pagar (simulado)</button></form></section>
+</div><aside class="panel caja resumen" id="resumen" aria-label="Resumen del pedido"></aside></div>
+</main>
+<footer class="pie"><div class="contenedor">
+<p><b>Sitio académico de simulación</b> del proyecto empresarial de la Universidad del Tolima. ANACO S.A.S. es una empresa ficticia.</p>
+<p>Los servicios, precios y la plataforma son propuestas académicas. Este sitio no procesa pagos ni guarda datos personales. Usa Google Analytics 4 con fines didácticos de medición.</p>
+</div></footer>
+<script src="js/config.js"></script>
+<script src="js/productos.js"></script>
+<script src="js/carrito.js"></script>
+<script src="js/analytics.js"></script>
+<script src="js/pagina-checkout.js"></script>
+</body>
+</html>
