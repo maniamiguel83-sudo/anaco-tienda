@@ -12,36 +12,75 @@
 <svg class="flujo" viewBox="0 0 1200 800" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="#38BDF8" stroke-width="1.1" opacity=".16"><path d="M-50 620 C200 520 330 700 560 560 S900 430 1250 500"/><path d="M-50 680 C220 600 380 760 620 620 S940 500 1250 580"/><path d="M-50 740 C240 680 420 800 680 690 S980 580 1250 660"/></g><g fill="none" stroke="#CFA95E" stroke-width="1.1" opacity=".14"><path d="M-50 140 C180 230 360 60 600 170 S980 260 1250 120"/><path d="M-50 190 C200 280 400 110 640 220 S1000 310 1250 170"/></g></svg>
 <header class="cabecera"><div class="contenedor">
 <a class="marca" href="index.html"><svg viewBox="0 0 48 48" width="42" height="42" aria-hidden="true"><path d="M7 41 L24 6 L41 41" fill="none" stroke="#CFA95E" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M12 32 L21 26 L27 30 L38 15" fill="none" stroke="#4CE0EB" stroke-width="2.6" stroke-linejoin="round"/><circle cx="12" cy="32" r="2.8" fill="#38BDF8"/><circle cx="21" cy="26" r="2.8" fill="#38BDF8"/><circle cx="27" cy="30" r="2.8" fill="#38BDF8"/><circle cx="38" cy="15" r="3.2" fill="#4CE0EB"/></svg><span><b>ANACO</b><small>Analítica de Comercio Colombiano</small></span></a>
-<nav class="nav" aria-label="Principal"><a href="index.html#catalogo">Servicios</a><a href="carrito.html">Carrito <span id="cnt-carrito">0</span></a></nav>
+<nav class="nav" aria-label="Principal"><a href="index.html#como-funciona">Cómo funciona</a><a href="index.html#por-que-anaco">¿Por qué ANACO?</a><a href="index.html#catalogo">Servicios</a><a href="carrito.html">Carrito <span id="cnt-carrito">0</span></a></nav>
 </div></header>
 <main class="contenedor">
 <a id="banner-cupon" class="banner panel" href="carrito.html"><span class="banner-cupon">ANUAL8</span><span><strong>8 % de descuento</strong> en tus servicios. Aplica el cupón con un clic y pasa al carrito.</span><span class="btn">Aplicar cupón</span></a>
 <section class="heroe">
 <div><h1>Datos reales que anticipan mercados, predicciones que impulsan exportaciones</h1>
 <p>ANACO S.A.S. (Analítica de Comercio Colombiano) ofrece análisis predictivo para exportadores: plataforma por suscripción y servicios profesionales, 100 % remotos.</p>
-<a class="btn" href="#catalogo">Ver servicios</a></div>
-<figure class="panel grafico">
+<div class="heroe-acciones"><a class="btn" href="#catalogo">Ver servicios</a><a class="btn btn-sec" href="#demo-proyeccion" id="btn-ver-demo">Ver demo</a></div>
+<div class="heroe-respaldo panel" aria-label="Indicadores y fuentes oficiales">
+<div class="respaldo-metricas">
+<div class="respaldo-item"><strong>+5.000</strong><span>partidas arancelarias</span></div>
+<div class="respaldo-item"><strong>120</strong><span>países monitoreados</span></div>
+<div class="respaldo-item"><strong>MAPE ±3,8 %</strong><span>margen histórico</span></div>
+</div>
+<p class="fuentes-oficiales">Fuentes oficiales: DIAN · DANE · TRADEMAP / UN COMTRADE</p>
+</div>
+</div>
+<figure class="panel grafico" id="demo-proyeccion" tabindex="-1">
 <div class="visor-3d" aria-hidden="true"><div class="escena-cubo"><div class="orbita-3d"></div><div class="orbita-3d segunda"></div><div class="nucleo-3d"></div><div class="cubo-3d"><span class="cf"></span><span class="cb"></span><span class="cd"></span><span class="ci"></span><span class="cs"></span><span class="cx"></span></div></div></div>
-<svg viewBox="0 0 560 340" role="img" aria-label="Gráfico ilustrativo de proyección de exportaciones con margen de error">
+<div class="demo-barra">
+<div class="demo-tabs" role="tablist" aria-label="Variables de la demo predictiva">
+<button type="button" role="tab" class="demo-tab activo" data-demo="demanda" aria-selected="true">Demanda</button>
+<button type="button" role="tab" class="demo-tab" data-demo="precios" aria-selected="false">Precios</button>
+<button type="button" role="tab" class="demo-tab" data-demo="paises" aria-selected="false">Países</button>
+</div>
+<div class="demo-kpis" aria-live="polite">
+<span class="demo-kpi"><small id="demo-lbl-val">Proyección 2027</small><strong id="demo-val">+14,8 %</strong></span>
+<span class="demo-kpi"><small>Margen de error</small><strong id="demo-err">±3,8 %</strong></span>
+<span class="demo-kpi"><small>Indicador</small><strong id="demo-foco">Volumen (t)</strong></span>
+</div>
+</div>
+<svg id="demo-svg" viewBox="0 0 560 340" role="img" aria-label="Demo interactiva de proyección de exportaciones con margen de error">
 <defs><linearGradient id="bnd" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4CE0EB" stop-opacity=".30"/><stop offset="1" stop-color="#38BDF8" stop-opacity=".08"/></linearGradient></defs>
 <g stroke="#38BDF8" stroke-opacity=".14"><path d="M40 40H540M40 100H540M40 160H540M40 220H540M40 280H540"/><path d="M40 40V290M140 40V290M240 40V290M340 40V290M440 40V290M540 40V290"/></g>
 <path d="M40 290V40M40 290H540" stroke="#CFA95E" stroke-width="1.5" fill="none"/>
-<path class="banda-error" d="M270 150 C330 120 410 85 530 30 L530 118 C410 132 330 150 270 150 Z" fill="url(#bnd)" stroke="#4CE0EB" stroke-opacity=".48" stroke-dasharray="3 4"/>
-<path class="linea-historica" d="M40 250 C80 238 110 222 150 208 S230 178 270 150" fill="none" stroke="#4CE0EB" stroke-width="3"/>
-<path class="linea-proyeccion" d="M270 150 C330 136 410 108 530 74" fill="none" stroke="#4CE0EB" stroke-width="3" stroke-dasharray="8 6"/>
+<path id="demo-banda" class="banda-error" d="M270 150 C330 120 410 85 530 30 L530 118 C410 132 330 150 270 150 Z" fill="url(#bnd)" stroke="#4CE0EB" stroke-opacity=".48" stroke-dasharray="3 4"/>
+<path id="demo-hist" class="linea-historica animar" d="M40 250 C80 238 110 222 150 208 S230 178 270 150" fill="none" stroke="#4CE0EB" stroke-width="3"/>
+<path id="demo-proy" class="linea-proyeccion" d="M270 150 C330 136 410 108 530 74" fill="none" stroke="#4CE0EB" stroke-width="3" stroke-dasharray="8 6"/>
 <path d="M270 40V290" stroke="#E8C984" stroke-dasharray="4 4"/>
-<g stroke="#E8C984" stroke-width="1.5"><path d="M410 90V126M405 90H415M405 126H415M530 30V118M525 30H535M525 118H535"/></g>
-<g fill="#38BDF8"><circle class="nodo-dato" cx="40" cy="250" r="4"/><circle class="nodo-dato" cx="110" cy="222" r="4"/><circle class="nodo-dato" cx="190" cy="190" r="4"/><circle class="nodo-dato" cx="270" cy="150" r="5" fill="#E8C984"/><circle class="nodo-dato" cx="410" cy="108" r="4"/><circle class="nodo-dato" cx="530" cy="74" r="5" fill="#4CE0EB"/></g>
-<g font-family="Segoe UI,Arial,sans-serif" font-size="12" fill="#A8BAD0"><text x="48" y="58">Histórico</text><text x="278" y="58">Proyección</text><text x="436" y="152" fill="#E8C984">Margen de error (±)</text><text x="40" y="312">2024</text><text x="240" y="312">2026</text><text x="500" y="312">2027</text></g>
-<text x="52" y="30" font-family="Georgia,serif" font-size="15" fill="#F6EFE0">Exportaciones proyectadas (USD, índice)</text>
-</svg><figcaption>Gráfico ilustrativo con datos ficticios. La banda muestra el margen de error de la proyección.</figcaption></figure>
+<g id="demo-barras-err" stroke="#E8C984" stroke-width="1.5"><path d="M410 90V126M405 90H415M405 126H415M530 30V118M525 30H535M525 118H535"/></g>
+<g id="demo-nodos" fill="#38BDF8"><circle class="nodo-dato" cx="40" cy="250" r="4"/><circle class="nodo-dato" cx="110" cy="222" r="4"/><circle class="nodo-dato" cx="190" cy="190" r="4"/><circle class="nodo-dato" cx="270" cy="150" r="5" fill="#E8C984"/><circle class="nodo-dato" cx="410" cy="108" r="4"/><circle class="nodo-dato" cx="530" cy="74" r="5" fill="#4CE0EB"/></g>
+<g font-family="Segoe UI,Arial,sans-serif" font-size="12" fill="#A8BAD0"><text id="demo-etq-hist" x="48" y="58">Histórico</text><text id="demo-etq-proy" x="278" y="58">Proyección</text><text id="demo-etq-err" x="424" y="152" fill="#E8C984">Margen de error (±)</text><text id="demo-eje-1" x="40" y="312">2024</text><text id="demo-eje-2" x="240" y="312">2026</text><text id="demo-eje-3" x="500" y="312">2027</text></g>
+<text id="demo-titulo" x="52" y="30" font-family="Georgia,serif" font-size="15" fill="#F6EFE0">Demanda exportadora proyectada (índice base 100)</text>
+</svg>
+<figcaption id="demo-caption">Demo interactiva con datos ficticios e ilustrativos. La banda sombreada muestra el margen de error (±) de la proyección.</figcaption>
+</figure>
 </section>
-<section><h2>¿Por qué ANACO?</h2><div class="tres">
+<section id="por-que-anaco"><h2>¿Por qué ANACO?</h2><div class="tres">
 <div class="panel"><h3>Datos reales</h3><p>Series de comercio exterior limpias y comparables por producto y país de destino.</p></div>
 <div class="panel"><h3>Predicción con margen de error</h3><p>Cada proyección muestra su rango de incertidumbre para decidir con criterio.</p></div>
 <div class="panel"><h3>Hecho para exportadores colombianos</h3><p>Partidas, aranceles y mercados pensados para la realidad de las empresas del país.</p></div>
 </div></section>
-<section><h2>Servicios</h2><div id="catalogo" class="rejilla"></div></section>
+<section id="como-funciona">
+<h2>Cómo funciona</h2>
+<p class="sec-sub">Ruta en cuatro etapas para transformar registros aduaneros y partidas arancelarias en decisiones exportadoras.</p>
+<div class="cuatro">
+<article class="panel paso-proceso"><span class="paso-num">1. Datos</span><h3>Captura y partidas</h3><p>Integramos tus registros comerciales con series oficiales por partida arancelaria y país de destino.</p></article>
+<article class="panel paso-proceso"><span class="paso-num">2. Modelo</span><h3>Cruce predictivo</h3><p>Estandarizamos unidades y calibramos modelos de demanda, precios internacionales y destinos potenciales.</p></article>
+<article class="panel paso-proceso"><span class="paso-num">3. Revisión</span><h3>Validación y margen</h3><p>Verificamos consistencia estadística y acotamos cada escenario con su margen de error visible (±).</p></article>
+<article class="panel paso-proceso"><span class="paso-num">4. Informe</span><h3>Reporte accionable</h3><p>Entregamos tableros e informes ejecutivos listos para priorizar mercados, precios y despachos.</p></article>
+</div>
+</section>
+<section>
+<div class="catalogo-cab">
+<div><h2>Servicios</h2><p>Suscripciones mensuales en plataforma ANACO 360 y servicios por proyecto a la medida.</p></div>
+<span class="nota-cupon">Cupón <strong>ANUAL8</strong>: 8 % de descuento aplicable en el carrito</span>
+</div>
+<div id="catalogo" class="catalogo-grupos"></div>
+</section>
 </main>
 <footer class="pie"><div class="contenedor">
 <p><b>Sitio académico de simulación</b> del proyecto empresarial de la Universidad del Tolima. ANACO S.A.S. es una empresa ficticia.</p>
