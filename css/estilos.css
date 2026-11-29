@@ -338,68 +338,108 @@ section {
   box-shadow: 0 10px 24px rgba(56, 189, 248, 0.2);
 }
 
-/* Banner promocional animado */
+/* Banner promocional discreto y compacto */
 .banner {
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: 0.55rem 0.85rem;
   flex-wrap: wrap;
-  padding: 0.9rem 1.2rem;
-  margin-bottom: 1.8rem;
+  padding: 0.48rem 0.9rem;
+  margin-bottom: 1.25rem;
+  border-radius: 10px;
   text-decoration: none;
   color: var(--texto);
-  border-color: var(--cian-borde);
+  background: rgba(12, 21, 38, 0.72);
+  border: 1px solid rgba(56, 189, 248, 0.24);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.32);
   position: relative;
   overflow: hidden;
-  animation: brilloBordeBanner 5s ease-in-out infinite;
 }
 
 .banner:hover {
   color: var(--texto);
-  border-color: var(--cian2);
-  transform: translateY(-2px);
+  border-color: var(--cian-borde);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4), 0 0 14px rgba(56, 189, 248, 0.14);
 }
 
 .banner-cupon {
-  font: 700 1.08rem var(--serif);
+  font: 700 0.86rem var(--serif);
+  letter-spacing: 0.04em;
   color: var(--oro-tinta);
   background: linear-gradient(120deg, var(--oro) 0%, var(--oro2) 45%, #FFF2CC 50%, var(--oro2) 55%, var(--oro) 100%);
   background-size: 220% 100%;
-  padding: 0.34rem 0.85rem;
-  border-radius: 6px;
-  box-shadow: 0 2px 10px rgba(207, 169, 94, 0.3);
+  padding: 0.2rem 0.58rem;
+  border-radius: 5px;
+  box-shadow: 0 1px 6px rgba(207, 169, 94, 0.24);
   animation: destelloOro 4.2s ease-in-out infinite;
 }
 
-.banner span:nth-child(2) {
-  flex: 1;
-  min-width: 200px;
+.banner-texto {
+  flex: 1 1 200px;
+  font-size: 0.88rem;
+  line-height: 1.35;
+  color: var(--suave);
+}
+
+.banner-texto strong {
+  color: var(--marfil);
+}
+
+.banner .banner-btn {
+  padding: 0.36rem 0.82rem;
+  font-size: 0.82rem;
+  border-radius: 7px;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.3) inset,
+    0 2px 0 var(--oro-sombra),
+    0 4px 12px rgba(207, 169, 94, 0.16);
+}
+
+.banner:hover .banner-btn {
+  transform: translateY(-1px);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.4) inset,
+    0 3px 0 var(--oro-sombra),
+    0 6px 16px rgba(232, 201, 132, 0.24);
 }
 
 /* Héroe, indicadores de respaldo y escenario holográfico 3D */
 .heroe {
   display: grid;
-  grid-template-columns: 1fr 1.15fr;
-  gap: 2.1rem;
+  grid-template-columns: 1.05fr 1.12fr;
+  gap: 1.9rem;
   align-items: center;
   perspective: 1200px;
 }
 
-.heroe > div {
+.heroe-contenido {
   animation: entrarSuave 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-.heroe p {
+.lema {
+  font-size: clamp(1.38rem, 2.15vw, 1.96rem);
+  line-height: 1.18;
+  max-width: 28ch;
+  text-wrap: balance;
+  letter-spacing: -0.015em;
+  margin-bottom: 0.7rem;
+}
+
+.heroe-sub {
   color: var(--suave);
-  font-size: 1.04rem;
+  font-size: 0.98rem;
+  line-height: 1.5;
+  max-width: 50ch;
+  margin-bottom: 0;
 }
 
 .heroe-acciones {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.8rem;
+  gap: 0.7rem;
   align-items: center;
-  margin: 1.15rem 0 1.35rem;
+  margin: 1rem 0 1.15rem;
 }
 
 .heroe-respaldo {
@@ -766,13 +806,13 @@ section {
 
 .rejilla {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 245px), 1fr));
   gap: 1.25rem;
   perspective: 1100px;
 }
 
 .rejilla-proyectos {
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 285px), 1fr));
 }
 
 .tarjeta {
@@ -1446,6 +1486,15 @@ body.mon-oculto #monitor {
   body.mon-oculto {
     padding-bottom: 0;
   }
+  main {
+    padding: 0.95rem 0 2.4rem;
+  }
+  section {
+    margin-bottom: 2.15rem;
+  }
+  .contenedor {
+    padding: 0 1rem;
+  }
   #monitor {
     top: auto;
     left: 0;
@@ -1464,11 +1513,68 @@ body.mon-oculto #monitor {
     bottom: max(1rem, env(safe-area-inset-bottom));
     max-width: calc(100vw - 2rem);
   }
+  .banner {
+    padding: 0.42rem 0.72rem;
+    margin-bottom: 0.95rem;
+    gap: 0.35rem 0.6rem;
+  }
+  .banner-cupon {
+    font-size: 0.78rem;
+    padding: 0.16rem 0.48rem;
+  }
+  .banner-texto {
+    flex: 1 1 150px;
+    font-size: 0.8rem;
+    line-height: 1.3;
+  }
+  .banner .banner-btn {
+    padding: 0.3rem 0.65rem;
+    font-size: 0.76rem;
+    margin-left: auto;
+  }
+  .heroe {
+    gap: 1.25rem;
+  }
+  .lema {
+    font-size: clamp(1.32rem, 5.4vw, 1.65rem);
+    line-height: 1.2;
+    max-width: 26ch;
+    margin-bottom: 0.5rem;
+  }
+  .heroe-sub {
+    font-size: 0.92rem;
+    line-height: 1.45;
+  }
+  .heroe-acciones {
+    margin: 0.8rem 0 0.95rem;
+    gap: 0.55rem;
+  }
+  .heroe-acciones .btn {
+    padding: 0.58rem 1rem;
+    font-size: 0.92rem;
+  }
+  .heroe-respaldo {
+    padding: 0.68rem 0.85rem;
+  }
+  .respaldo-metricas {
+    gap: 0.5rem;
+    padding-bottom: 0.5rem;
+  }
+  .respaldo-item strong {
+    font-size: 0.96rem;
+  }
+  .respaldo-item span {
+    font-size: 0.69rem;
+    line-height: 1.25;
+  }
+  .fuentes-oficiales {
+    margin-top: 0.48rem;
+    font-size: 0.71rem;
+  }
   .heroe,
   .dos,
   .checkout,
-  .detalle,
-  .respaldo-metricas {
+  .detalle {
     grid-template-columns: 1fr;
   }
   .nav {
@@ -1477,12 +1583,31 @@ body.mon-oculto #monitor {
   .marca small {
     font-size: 0.68rem;
   }
+  .grafico {
+    padding: 0.9rem;
+  }
   .demo-barra {
     padding-right: 4rem;
+    margin-bottom: 0.5rem;
+  }
+  .demo-tab {
+    padding: 0.28rem 0.56rem;
+    font-size: 0.78rem;
   }
   .visor-3d {
     width: 58px;
     height: 58px;
+  }
+}
+
+@media (max-width: 390px) {
+  .respaldo-metricas {
+    grid-template-columns: 1fr;
+    gap: 0.4rem;
+  }
+  .banner .banner-btn {
+    width: 100%;
+    text-align: center;
   }
 }
 
