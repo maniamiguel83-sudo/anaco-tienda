@@ -11,6 +11,6 @@
                     false -> modo normal (no se envía debug_mode).
    ===================================================================== */
 window.TIENDA_CONFIG = {
-  GA_MEASUREMENT_ID: "G-XXXXXXXXXX",
+  GA_MEASUREMENT_ID: "G-B8YMKKPC6H",
   DEBUG_MODE: true
 };
